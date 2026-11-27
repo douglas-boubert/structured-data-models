@@ -343,6 +343,7 @@ def test_is_differentiable(device: torch.device) -> None:
 
 @onlyMPS
 def test_is_differentiable_on_mps() -> None:
+    # MPS computes normal quantiles through `erfinv` rather than `ndtri`.
     context = torch.randn(64, 2, device="mps")
     processor = RankGaussian().fit(TableTensor.from_tensor(context))
     knots = context.sort(dim=0).values

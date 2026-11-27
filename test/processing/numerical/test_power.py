@@ -460,7 +460,8 @@ def test_power_transform_is_differentiable_at_log_lambdas(
             torch.randn(16, 2, dtype=torch.float64, device=device)
         )
     )
-    # λ = 0 and λ = 2 use the logarithmic branch for x >= 0 and x < 0.
+    # λ = 0 and λ = 2 use the logarithmic branch for x >= 0 and x < 0. No
+    # context fits to exactly these values, so set them directly.
     processor.lambdas.copy_(processor.lambdas.new_tensor([[0.0, 2.0]]))
     query = torch.tensor(
         [[0.5, -0.5], [-0.5, 0.5], [0.0, 0.0]],

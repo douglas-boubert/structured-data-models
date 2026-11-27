@@ -8,4 +8,4 @@ This folder contains runnable examples of `structured-data-models`:
 
 See [`tabular/quickstart.py`](tabular/quickstart.py) for a minimal runnable `structured-data-models` example with `KumoTabular`.
 
-See [`tabular/optimize_inputs.py`](tabular/optimize_inputs.py) for gradient-based optimization of query inputs through fitted `TabICLv2` and `KumoTabular` models.
+See [`tabular/optimize_inputs.py`](tabular/optimize_inputs.py) for gradient-based optimization of query inputs through a fitted `TabICLv2` model.

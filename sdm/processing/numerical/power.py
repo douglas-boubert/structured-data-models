@@ -29,7 +29,7 @@ def _yeojohnson_transform(
 ) -> Tensor:
     eps = torch.finfo(inp.dtype).eps
     two_minus_lambda = 2 - lambdas
-    if out is None and torch.is_grad_enabled():
+    if out is None and (inp.requires_grad or lambdas.requires_grad):
         # Use `where` over `abs`/`copysign` to keep a unit derivative at zero,
         # and a safe exponent to avoid NaN gradients at λ = 0 or 2.
         positive = inp >= 0
