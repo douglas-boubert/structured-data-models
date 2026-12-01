@@ -82,11 +82,20 @@ def test_predict_gradients_match_forward(
 ) -> None:
     model = build(task, device)
     x_context, y_context, x_query = _data(task, device)
+    # Trimming selects estimators by value, so near ties can route cached and
+    # uncached gradients through different estimators.
+    recipe = model.default_recipe()
+    recipe.output = [
+        sp.TaskDispatch(regression=sp.SortQuantiles()),
+        sp.AverageEstimators(),
+        sp.TaskDispatch(classification=sp.Softmax()),
+    ]
     # Each `Choice` option serves more than one estimator.
     num_estimators = 8
     model.fit(
         x_context,
         y_context,
+        recipe=recipe,
         num_estimators=num_estimators,
         generator=torch.Generator(device).manual_seed(0),
     )
@@ -112,6 +121,7 @@ def test_predict_gradients_match_forward(
         x_context,
         y_context,
         query,
+        recipe=recipe,
         num_estimators=num_estimators,
         generator=torch.Generator(device).manual_seed(0),
     )

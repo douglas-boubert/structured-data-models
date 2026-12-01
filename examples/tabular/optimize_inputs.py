@@ -9,7 +9,8 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 x = torch.empty(256, 1, device=device).uniform_(-3, 3)
 y = (3 * x).sin() + 0.3 * x.square() + 0.05 * torch.randn_like(x)
 
-# Gradients reach the query only, so the fitted model stays frozen:
+# Freeze the model, whose parameters `predict` cannot fully differentiate, so
+# gradients reach the query only:
 model = sdm.models.TabICLv2(device=device).requires_grad_(False)
 model.fit(x, y)
 
